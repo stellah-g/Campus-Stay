@@ -1,0 +1,16 @@
+{
+  "name": "campus-stay-mpesa",
+  "version": "1.0.0",
+  "description": "Small server that starts M-Pesa STK pushes (Safaricom Daraja) for Campus Stay and records the result in Firebase.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^12.7.0"
+  }
+}

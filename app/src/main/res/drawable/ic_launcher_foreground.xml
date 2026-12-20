@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campus Stay mark: a lime tile with a house and an open door. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#D4FF3A"
+        android:pathData="M44,30 h20 a14,14 0 0 1 14,14 v20 a14,14 0 0 1 -14,14 h-20 a14,14 0 0 1 -14,-14 v-20 a14,14 0 0 1 14,-14 z" />
+    <path android:fillColor="#0B0C10"
+        android:pathData="M54,40.5 L68.5,53 a1.6,1.6 0 0 1 -1.05,2.8 H65 V67 a2,2 0 0 1 -2,2 H45 a2,2 0 0 1 -2,-2 V55.8 H40.55 a1.6,1.6 0 0 1 -1.05,-2.8 Z" />
+    <path android:fillColor="#D4FF3A"
+        android:pathData="M50.5,69 V60.5 a3.5,3.5 0 0 1 7,0 V69 Z" />
+    <path android:fillColor="#9E8CFF"
+        android:pathData="M59,44 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 z" />
+</vector>

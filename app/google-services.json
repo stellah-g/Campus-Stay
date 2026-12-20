@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "888334231162",
+    "project_id": "campus-stay-187f0",
+    "storage_bucket": "campus-stay-187f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888334231162:android:4d802f481d96f47d6e7dc3",
+        "android_client_info": {
+          "package_name": "com.campusstay.newcampusstay"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "888334231162-av17uu2h0tloo3o62a5he8hb3n75mvdn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campusstay.newcampusstay",
+            "certificate_hash": "b6c94fd76f74276168699d7189c88f0e5099ddf2"
+          }
+        },
+        {
+          "client_id": "888334231162-r1o5ggjlcshup41dqrjd3e5bs0040e5v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCN3p-JH06jbX6tgOlFt5wQJi8uemAwqFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "888334231162-r1o5ggjlcshup41dqrjd3e5bs0040e5v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
