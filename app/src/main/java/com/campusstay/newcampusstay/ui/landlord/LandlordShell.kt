@@ -83,7 +83,7 @@ enum class LTab(val label: String, val icon: ImageVector, val route: String) {
 
 private val landlordReplies = listOf(
     "Yes, still available",
-    "Viewing slots: Thu 10am · Sat 11am · Sat 2pm",
+    "What time suits you for the viewing?",
     "Water and Wi-Fi are included",
     "Please book through the app",
 )

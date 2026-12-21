@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,17 +51,25 @@ import com.campusstay.newcampusstay.ui.components.RoomPhoto
 import com.campusstay.newcampusstay.ui.components.kes
 import com.campusstay.newcampusstay.ui.theme.CS
 
-private val slots = listOf("Thu 10:00", "Sat 11:00", "Sat 14:00", "Mon 16:00")
+/** The next 7 days, e.g. "Tue 22 Dec". The student picks a preferred day; the landlord confirms the exact time. */
+private fun nextDays(): List<String> {
+    val f = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.ENGLISH)
+    val today = java.time.LocalDate.now()
+    return (1..7).map { today.plusDays(it.toLong()).format(f) }
+}
+private val dayParts = listOf("Morning", "Afternoon", "Evening")
 private val moveIns = listOf("5 Jan 2027", "10 Jan 2027", "15 Jan 2027", "1 Feb 2027")
 private val durations = listOf(4 to "1 semester", 6 to "6 months", 12 to "12 months")
 
 @Composable
 fun BookingScreen(room: Room, onBack: () -> Unit, onContinue: (BookingDraft) -> Unit) {
     var viewFirst by rememberSaveable { mutableStateOf(false) }
-    var slot by rememberSaveable { mutableIntStateOf(1) }
+    val days = remember { nextDays() }
+    var day by rememberSaveable { mutableIntStateOf(0) }
+    var part by rememberSaveable { mutableIntStateOf(0) }
     var moveIn by rememberSaveable { mutableIntStateOf(0) }
     var months by rememberSaveable { mutableIntStateOf(4) }
-    val draft = BookingDraft(room.id, viewFirst, moveIns[moveIn], months, slots[slot])
+    val draft = BookingDraft(room.id, viewFirst, moveIns[moveIn], months, "${days[day]} · ${dayParts[part]}")
 
     Column(Modifier.fillMaxSize().background(CS.Night).statusBarsPadding().navigationBarsPadding()) {
         BackHeader(if (viewFirst) "Book a viewing" else "Book this room", onBack, subtitle = "Step 1 of 2")
@@ -81,9 +90,12 @@ fun BookingScreen(room: Room, onBack: () -> Unit, onContinue: (BookingDraft) -> 
             }
             Spacer(Modifier.height(18.dp))
             if (viewFirst) {
-                Label("Pick a viewing time")
-                Chips(slots, slot) { slot = it }
-                Text("Pay KES 500 to hold the slot. The landlord confirms the time in Chats.", color = CS.Soft, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
+                Label("Preferred day")
+                Chips(days, day) { day = it }
+                Spacer(Modifier.height(16.dp))
+                Label("Best time of day")
+                Chips(dayParts, part) { part = it }
+                Text("Pay KES 500 to hold your viewing. The landlord confirms the exact time with you in Chats.", color = CS.Soft, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 10.dp))
             } else {
                 Label("Move-in date")
                 Chips(moveIns, moveIn) { moveIn = it }

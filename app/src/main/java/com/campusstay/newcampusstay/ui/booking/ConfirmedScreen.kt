@@ -97,7 +97,7 @@ fun ConfirmedScreen(draft: BookingDraft, onHome: () -> Unit, onBookings: () -> U
                     Box(Modifier.align(Alignment.CenterEnd).size(24.dp).graphicsLayer { translationX = 36f }.background(CS.Night, CircleShape))
                 }
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    if (draft.viewingFirst) Line("Viewing", draft.viewingSlot)
+                    if (draft.viewingFirst) Line("Preferred viewing", draft.viewingSlot)
                     else { Line("Move in", draft.moveIn); Line("Stay", if (draft.months == 4) "1 semester (4 months)" else "${draft.months} months") }
                     Line("You paid", if (draft.paid in 1 until draft.total) "KES ${kes(draft.paid)} of ${kes(draft.total)}" else "KES ${kes(draft.total)}")
                     Line("Method", draft.method)
