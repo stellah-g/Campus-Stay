@@ -25,6 +25,15 @@ function normalizePhone(input) {
   return /^254[17]\d{8}$/.test(n) ? n : null;
 }
 
+/**
+ * What is actually sent to M-Pesa. In the sandbox every test payment is KES 1, so a test
+ * on a real phone can never take more than KES 1 even if Safaricom deducts it by mistake.
+ * In production the real amount is sent.
+ */
+function chargeAmount(amount, env = process.env.DARAJA_ENV) {
+  return env === 'production' ? Math.round(amount) : 1;
+}
+
 let cached = { token: null, expires: 0 };
 async function accessToken() {
   if (cached.token && Date.now() < cached.expires) return cached.token;
@@ -47,7 +56,7 @@ async function stkPush({ phone, amount, reference, description }) {
       Password: password(shortcode, process.env.DARAJA_PASSKEY, ts),
       Timestamp: ts,
       TransactionType: process.env.DARAJA_TYPE || 'CustomerPayBillOnline',
-      Amount: Math.round(amount),
+      Amount: chargeAmount(amount),
       PartyA: phone,
       PartyB: shortcode,
       PhoneNumber: phone,
@@ -77,4 +86,4 @@ function parseCallback(body) {
   };
 }
 
-module.exports = { timestamp, password, normalizePhone, stkPush, parseCallback, BASE };
+module.exports = { timestamp, password, normalizePhone, stkPush, parseCallback, BASE, chargeAmount };

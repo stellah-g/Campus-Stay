@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { timestamp, password, normalizePhone, parseCallback } = require('../daraja');
+const { timestamp, password, normalizePhone, parseCallback, chargeAmount } = require('../daraja');
 
 test('timestamp is 14 digits in Kenyan time', () => {
   assert.strictEqual(timestamp(new Date('2026-12-20T09:05:07Z')), '20261220120507');
@@ -28,4 +28,10 @@ test('cancelled payment is parsed as not ok', () => {
   const r = parseCallback({ Body: { stkCallback: { CheckoutRequestID: 'ws_CO_2', ResultCode: 1032, ResultDesc: 'Request cancelled by user' } } });
   assert.strictEqual(r.ok, false);
   assert.strictEqual(r.code, 1032);
+});
+
+test('sandbox test payments are always KES 1; production sends the real amount', () => {
+  assert.strictEqual(chargeAmount(7600, 'sandbox'), 1);
+  assert.strictEqual(chargeAmount(7600, undefined), 1);
+  assert.strictEqual(chargeAmount(7600.4, 'production'), 7600);
 });
