@@ -9,8 +9,12 @@ An Android app (Kotlin + Jetpack Compose) that helps students find rooms and hou
 - **Landlord mode:** overview, listings and verification, 4-step "List a property" wizard, booking requests with Accept/Decline, chats, payouts.
 - **Live data:** listings, bookings and chats in Cloud Firestore, shared between phones.
 
+## Documentation
+Full system documentation, including functional and non-functional test results: [docs/Campus-Stay-Documentation.md](docs/Campus-Stay-Documentation.md) ([PDF](docs/Campus-Stay-Documentation.pdf)).
+
 ## Project layout
 - `app/` — the Android app.
+- `docs/` — system documentation (Markdown and PDF).
 - `mpesa-server/` — small Node.js server for M-Pesa STK push (Safaricom Daraja) that records results in Firestore. See its README to deploy.
 
 ## Building
