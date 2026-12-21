@@ -2,5 +2,5 @@
 <resources>
     <!-- Address of your deployed Campus Stay M-Pesa server, e.g. https://campus-stay-mpesa.onrender.com
          Leave empty to keep the demo payment screen. -->
-    <string name="mpesa_server_url" translatable="false"></string>
+    <string name="mpesa_server_url" translatable="false">https://campus-stay-mpesa.onrender.com</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -65,6 +66,38 @@ fun SavedShortcut(count: Int, priceDrops: Int, onClick: () -> Unit, modifier: Mo
                 },
                 color = CS.Soft, fontSize = 12.sp,
             )
+        }
+        Box(Modifier.size(36.dp).background(CS.Raised, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = CS.Lime)
+        }
+    }
+}
+
+/** Glass "Chats" button under Saved. Shows only how many messages are new; opens the chat list. */
+@Composable
+fun ChatsShortcut(newCount: Int, signedIn: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(28.dp)
+    // Only show a line when there is something new; otherwise just "Chats".
+    val hasNew = signedIn && newCount > 0
+    val line = if (hasNew) "$newCount NEW" else ""
+    Row(
+        modifier.fillMaxWidth().clip(shape).glass(shape).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp)
+            .semantics { contentDescription = if (hasNew) "Chats, $newCount new messages. Opens your chats" else "Chats. Opens your chats" },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box {
+            Box(Modifier.size(52.dp).background(CS.Sky, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.ChatBubbleOutline, null, tint = CS.Ink, modifier = Modifier.size(24.dp))
+            }
+            if (hasNew) Box(
+                Modifier.align(Alignment.TopEnd).sizeIn(minWidth = 21.dp, minHeight = 21.dp).background(CS.Lime, CircleShape).border(2.dp, CS.Night, CircleShape).padding(horizontal = 5.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text("$newCount", color = CS.Ink, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) }
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("Chats", color = CS.Cream, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            if (hasNew) Text(line, color = CS.Mint, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
         Box(Modifier.size(36.dp).background(CS.Raised, CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = CS.Lime)

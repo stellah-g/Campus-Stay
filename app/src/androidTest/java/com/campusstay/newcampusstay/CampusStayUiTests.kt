@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.campusstay.newcampusstay.ui.home.ChatsShortcut
 import com.campusstay.newcampusstay.ui.home.LandlordHomeScreen
 import com.campusstay.newcampusstay.ui.home.SavedShortcut
 import com.campusstay.newcampusstay.ui.theme.CampusStayTheme
@@ -24,6 +25,21 @@ class CampusStayUiTests {
         rule.onNodeWithText("4", substring = false).assertIsDisplayed()
         rule.onNodeWithText("Saved").performClick()
         assertTrue(opened)
+    }
+
+    @Test fun chatsButtonShowsOnlyNewCountAndOpensChats() {
+        var opened = false
+        rule.setContent { CampusStayTheme { ChatsShortcut(newCount = 2, signedIn = true, onClick = { opened = true }) } }
+        rule.onNodeWithText("Chats").assertIsDisplayed()
+        rule.onNodeWithText("2 NEW").assertIsDisplayed()
+        rule.onNodeWithText("Chats").performClick()
+        assertTrue(opened)
+    }
+
+    @Test fun chatsButtonShowsNothingWhenNoNewMessages() {
+        rule.setContent { CampusStayTheme { ChatsShortcut(newCount = 0, signedIn = true, onClick = {}) } }
+        rule.onNodeWithText("Chats").assertIsDisplayed()
+        rule.onNodeWithText("NEW", substring = true).assertDoesNotExist()
     }
 
     @Test fun guestLandlordPageAsksToSignIn() {

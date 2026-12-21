@@ -142,6 +142,8 @@ fun CampusStayApp() {
                     savedCount = state.saved.size,
                     priceDrops = state.saved.count { savedAlerts[it] == SavedAlert.PriceDrop },
                     onSaved = { nav.navigate("saved") },
+                    newMessages = state.unreadChats(),
+                    signedIn = state.signedIn,
                 )
             }
             composable(Tab.Explore.route) {

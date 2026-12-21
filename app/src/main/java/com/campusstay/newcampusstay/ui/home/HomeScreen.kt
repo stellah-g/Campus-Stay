@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -87,6 +88,8 @@ fun HomeScreen(
     savedCount: Int = 0,
     priceDrops: Int = 0,
     onSaved: () -> Unit = {},
+    newMessages: Int = 0,
+    signedIn: Boolean = false,
 ) {
     Column(
         modifier
@@ -108,6 +111,8 @@ fun HomeScreen(
         OvalCarousel(onCategory)
         Spacer(Modifier.height(22.dp))
         SavedShortcut(savedCount, priceDrops, onSaved, Modifier.padding(horizontal = 16.dp))
+        Spacer(Modifier.height(10.dp))
+        ChatsShortcut(newMessages, signedIn, onChats, Modifier.padding(horizontal = 16.dp))
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -118,14 +123,18 @@ private fun TopRow(onChats: () -> Unit, onNotifications: () -> Unit) {
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(28.dp).background(CS.Lime, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.School, null, tint = CS.Ink, modifier = Modifier.size(17.dp))
+        // The app's own icon (the lime house tile). The tile fills the middle 44% of the drawable,
+        // so the image is drawn larger than its 34dp slot to make the tile itself 34dp.
+        Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.Image(
+                androidx.compose.ui.res.painterResource(com.campusstay.newcampusstay.R.drawable.ic_launcher_foreground),
+                contentDescription = null,
+                modifier = Modifier.requiredSize(76.dp),
+            )
         }
-        Spacer(Modifier.width(8.dp))
-        Text("campus stay", color = CS.Cream, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.width(10.dp))
+        Text("campus stay", color = CS.Cream, style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp, lineHeight = 24.sp))
         Spacer(Modifier.weight(1f))
-        GlassIcon(Icons.Rounded.ChatBubbleOutline, "Chats", showDot = true, onClick = onChats)
-        Spacer(Modifier.width(8.dp))
         GlassIcon(Icons.Rounded.NotificationsNone, "Notifications", showDot = false, onClick = onNotifications)
     }
 }
@@ -231,32 +240,15 @@ private fun OvalCarousel(onCategory: (Category) -> Unit) {
             )
         }
     }
-    Spacer(Modifier.height(8.dp))
-    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-        RoundArrow(Icons.AutoMirrored.Rounded.ArrowBack, "Previous", lime = false) {
-            scope.launch { pager.animateScrollToPage((pager.currentPage - 1 + homeCategories.size) % homeCategories.size) }
-        }
-        Spacer(Modifier.weight(1f))
+    Spacer(Modifier.height(10.dp))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             repeat(homeCategories.size) { i ->
                 val w by animateDpAsState(if (i == pager.currentPage) 18.dp else 6.dp, label = "dot")
                 Box(Modifier.size(width = w, height = 6.dp).background(if (i == pager.currentPage) CS.Lime else CS.GlassEdge, CircleShape))
             }
         }
-        Spacer(Modifier.weight(1f))
-        RoundArrow(Icons.AutoMirrored.Rounded.ArrowForward, "Next", lime = true) {
-            scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % homeCategories.size) }
-        }
     }
-}
-
-@Composable
-private fun RoundArrow(icon: ImageVector, label: String, lime: Boolean, onClick: () -> Unit) {
-    val base = Modifier.size(44.dp).clip(CircleShape)
-    Box(
-        (if (lime) base.background(CS.Lime) else base.glass(CircleShape)).clickable(onClick = onClick).semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = if (lime) CS.Ink else CS.Cream, modifier = Modifier.size(20.dp)) }
 }
 
 @Composable
@@ -275,14 +267,6 @@ private fun OvalCard(category: Category, selected: Boolean, floatDelay: Int, mod
     ) {
         Box(Modifier.fillMaxSize().clip(pill)) {
             RoomPhoto(category.photo, null, Modifier.fillMaxSize())
-            Box(
-                Modifier.align(Alignment.TopCenter).padding(top = 14.dp).size(36.dp).background(CS.Night, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) { Icon(category.icon, null, tint = category.accent, modifier = Modifier.size(18.dp)) }
-            Text(
-                category.count.toString(), color = CS.Ink, fontSize = 11.sp, fontWeight = FontWeight.Medium,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 58.dp, end = 8.dp).background(CS.Cream, CircleShape).padding(horizontal = 7.dp, vertical = 2.dp),
-            )
             Column(
                 Modifier.align(Alignment.BottomCenter).padding(start = 6.dp, end = 6.dp, bottom = 8.dp).fillMaxWidth()
                     .background(CS.Night, pill).padding(vertical = 9.dp, horizontal = 4.dp),
